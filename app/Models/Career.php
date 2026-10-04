@@ -12,11 +12,17 @@ class Career extends Model
 {
     use HasSeo, HasTranslations, LogsActivity;
 
-    protected $translatable = ['title', 'department', 'description', 'requirements'];
+    protected $translatable = ['title', 'department', 'description'];
     protected $guarded = [];
 
     protected $casts = [
         'is_active' => 'boolean',
+        'responsibilities' => 'array',
+        'requirements' => 'array',
+        'nice_to_have' => 'array',
+        'benefits' => 'array',
+        'required_skills' => 'array',
+        'closing_date' => 'datetime',
     ];
 
     public function setIsActiveAttribute($value)

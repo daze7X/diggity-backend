@@ -13,16 +13,14 @@ class Blog extends Model
 {
     use HasFactory, HasSeo, HasTranslations, LogsActivity;
 
-    protected $translatable = ['title', 'content'];
+    protected $translatable = ['title', 'excerpt', 'content'];
 
-    protected $fillable = [
-        'category_id',
-        'title',
-        'slug',
-        'content',
-        'image',
-        'meta_title',
-        'meta_description',
+    protected $guarded = [];
+
+    protected $casts = [
+        'published_date' => 'datetime',
+        'is_featured' => 'boolean',
+        'tags' => 'array',
     ];
 
     public function category()

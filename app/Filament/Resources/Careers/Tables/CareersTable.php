@@ -32,26 +32,32 @@ class CareersTable
                     ->badge()
                     ->color('primary')
                     ->sortable(),
+                    
+                TextColumn::make('level')
+                    ->label('Level')
+                    ->badge()
+                    ->color('info')
+                    ->sortable(),
 
                 TextColumn::make('location')
                     ->label('Lokasi')
                     ->badge()
                     ->color('warning')
                     ->sortable(),
+                    
+                TextColumn::make('closing_date')
+                    ->label('Deadline')
+                    ->dateTime('d M Y')
+                    ->sortable(),
 
                 ToggleColumn::make('is_active')
                     ->label('Aktif'),
-
-                TextColumn::make('created_at')
-                    ->label('Tanggal Rilis')
-                    ->dateTime('d M Y')
-                    ->sortable(),
             ])
             ->filters([
                 //
             ])
             ->actions([
-                EditAction::make()->slideOver(),
+                EditAction::make(),
                 DeleteAction::make(),
             ])
             ->bulkActions([
