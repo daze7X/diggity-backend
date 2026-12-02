@@ -22,8 +22,14 @@ class ManageBackups extends Page
         'size' => '0 B',
     ];
 
+    public static function canAccess(): bool
+    {
+        return auth()->user()?->isSuperAdmin() ?? false;
+    }
+
     public function mount()
     {
+        abort_unless(auth()->user()?->isSuperAdmin(), 403);
         $this->loadBackups();
     }
 
@@ -41,6 +47,8 @@ class ManageBackups extends Page
 
     public function runBackup()
     {
+        abort_unless(auth()->user()?->isSuperAdmin(), 403);
+
         try {
             $service = new BackupService();
             $filename = $service->createBackup();
@@ -63,6 +71,8 @@ class ManageBackups extends Page
 
     public function restoreBackup(string $filename)
     {
+        abort_unless(auth()->user()?->isSuperAdmin(), 403);
+
         try {
             $service = new BackupService();
             $service->restoreBackup($filename);
@@ -85,7 +95,9 @@ class ManageBackups extends Page
 
     public function downloadBackup(string $filename)
     {
-        $filePath = storage_path('app/backups/' . $filename);
+        abort_unless(auth()->user()?->isSuperAdmin(), 403);
+
+        $filePath = storage_path('app/backups/' . basename($filename));
         if (file_exists($filePath)) {
             return response()->download($filePath);
         }
@@ -99,6 +111,8 @@ class ManageBackups extends Page
 
     public function deleteBackup(string $filename)
     {
+        abort_unless(auth()->user()?->isSuperAdmin(), 403);
+
         try {
             $service = new BackupService();
             $service->deleteBackup($filename);
