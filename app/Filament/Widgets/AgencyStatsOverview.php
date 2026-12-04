@@ -19,7 +19,7 @@ class AgencyStatsOverview extends BaseWidget
 
         return [
             Stat::make('Total Pengunjung (Visitors)', number_format($totalVisitors))
-                ->description('Simulasi kunjungan unik website')
+                ->description('Kunjungan unik tercatat di sistem')
                 ->descriptionIcon('heroicon-m-users')
                 ->color('info'),
 

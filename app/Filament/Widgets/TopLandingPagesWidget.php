@@ -31,13 +31,13 @@ class TopLandingPagesWidget extends TableWidget
                     ->formatStateUsing(fn (string $state): string => match ($state) {
                         '/' => 'Halaman Utama (Home)',
                         '/about' => 'Tentang Kami (About)',
-                        '/services' => 'Solusi & Layanan (Solutions)',
+                        '/solutions', '/services' => 'Solusi & Layanan (Solutions)',
                         '/products' => 'Produk Digital (Products)',
                         '/portfolio' => 'Portofolio (Portfolio)',
                         '/academy' => 'Akademi Digital (Academy)',
                         '/insights' => 'Artikel & Blog (Insights)',
                         '/contact' => 'Kontak Kami (Contact)',
-                        '/job-connect' => 'Karir & Lowongan (Job Connect)',
+                        '/careers', '/job-connect' => 'Karier & Lowongan (Careers)',
                         '/login' => 'Halaman Masuk (Login)',
                         '/register' => 'Halaman Daftar (Register)',
                         default => $state
