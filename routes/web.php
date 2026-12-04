@@ -543,7 +543,7 @@ Route::get('/auto-translate-ui', function () {
     
     // JS
     $html .= '<script>
-        const models = ["Product", "Service", "Category", "Blog", "Portfolio", "CompanySetting", "Faq", "Pricing"];
+        const models = ["Product", "Service", "Category", "Blog", "Portfolio", "Course", "Career", "CompanySetting", "Faq", "Pricing"];
         let logDiv = document.getElementById("log");
         function log(msg) { logDiv.innerHTML += msg + "\\n"; logDiv.scrollTop = logDiv.scrollHeight; }
         
