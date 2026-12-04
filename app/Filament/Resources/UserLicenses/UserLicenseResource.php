@@ -18,7 +18,11 @@ class UserLicenseResource extends Resource
 {
     protected static ?string $model = UserLicense::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-key';
+
+    protected static string|\UnitEnum|null $navigationGroup = 'Products & Commerce';
+
+    protected static ?int $navigationSort = 3;
 
     protected static ?string $recordTitleAttribute = 'license_key';
 

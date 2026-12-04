@@ -21,6 +21,10 @@ class SupportTicketResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedChatBubbleLeftRight;
 
+    protected static string|\UnitEnum|null $navigationGroup = 'Inquiries & Leads';
+
+    protected static ?int $navigationSort = 5;
+
     protected static ?string $recordTitleAttribute = 'ticket_number';
 
     public static function form(Schema $schema): Schema

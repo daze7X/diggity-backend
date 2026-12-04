@@ -18,7 +18,11 @@ class TalentProfileResource extends Resource
 {
     protected static ?string $model = TalentProfile::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-identification';
+
+    protected static string|\UnitEnum|null $navigationGroup = 'Inquiries & Leads';
+
+    protected static ?int $navigationSort = 6;
 
     protected static ?string $recordTitleAttribute = 'name';
 

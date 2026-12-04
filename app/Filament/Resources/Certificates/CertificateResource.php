@@ -20,6 +20,10 @@ class CertificateResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedAcademicCap;
 
+    protected static string|\UnitEnum|null $navigationGroup = 'Academy & LMS';
+
+    protected static ?int $navigationSort = 3;
+
     protected static ?string $recordTitleAttribute = 'certificate_number';
 
     public static function form(Schema $schema): Schema

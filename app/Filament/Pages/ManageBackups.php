@@ -11,7 +11,7 @@ class ManageBackups extends Page
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-server-stack';
     protected static ?string $navigationLabel = 'Backup Manager';
     protected static ?string $title = 'Backup & Restore Manager';
-    protected static string|\UnitEnum|null $navigationGroup = 'Sistem';
+    protected static string|\UnitEnum|null $navigationGroup = 'Settings & System';
     protected static ?int $navigationSort = 100;
 
     protected string $view = 'filament.pages.manage-backups';

@@ -35,6 +35,13 @@ class AdminPanelProvider extends PanelProvider
                 'gray' => Color::Slate,
             ])
             ->sidebarCollapsibleOnDesktop()
+            ->navigationGroups([
+                'Content Management',
+                'Products & Commerce',
+                'Academy & LMS',
+                'Inquiries & Leads',
+                'Settings & System',
+            ])
             ->assets([
                 \Filament\Support\Assets\Css::make('custom-filament', asset('css/custom-filament.css')),
             ])
