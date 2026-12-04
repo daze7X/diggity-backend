@@ -19,7 +19,9 @@ class CareerForm
     {
         return $schema
             ->components([
-                Grid::make(3)->schema([
+                Grid::make(3)
+                    ->columnSpanFull()
+                    ->schema([
                     Section::make('Basic Information')
                         ->schema([
                             TextInput::make('title')

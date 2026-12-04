@@ -42,7 +42,9 @@ class TranslationForm
         }
 
         return Section::make('English Translations (Lokalisasi EN)')
-            ->description('Tambahkan versi bahasa Inggris untuk konten dinamis ini')
+            ->description('Opsional — isi versi Bahasa Inggris jika diperlukan. Jika dikosongkan, website tetap aman menampilkan teks default (atau dapat diterjemahkan massal via fitur auto-translate).')
+            ->columns(2)
+            ->columnSpanFull()
             ->collapsible()
             ->collapsed()
             ->schema($schema);

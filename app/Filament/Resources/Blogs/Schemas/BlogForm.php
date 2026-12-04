@@ -21,7 +21,9 @@ class BlogForm
     {
         return $schema
             ->components([
-                Grid::make(3)->schema([
+                Grid::make(3)
+                    ->columnSpanFull()
+                    ->schema([
                     Section::make('Basic Information')
                         ->schema([
                             Select::make('content_type')
@@ -107,6 +109,7 @@ class BlogForm
                 ]),
 
                 Section::make('SEO & Translations')
+                    ->columnSpanFull()
                     ->schema([
                         \App\Filament\Resources\Support\SeoForm::make(),
                         \App\Filament\Resources\Support\TranslationForm::make([

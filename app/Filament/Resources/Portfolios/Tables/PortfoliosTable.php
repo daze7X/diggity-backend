@@ -57,7 +57,7 @@ class PortfoliosTable
                 //
             ])
             ->actions([
-                EditAction::make()->slideOver(),
+                EditAction::make(),
                 DeleteAction::make(), // Tombol hapus langsung di baris data
             ])
             ->bulkActions([

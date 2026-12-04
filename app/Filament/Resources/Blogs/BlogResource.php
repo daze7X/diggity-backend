@@ -45,6 +45,8 @@ class BlogResource extends Resource
     {
         return [
             'index' => ListBlogs::route('/'),
+            'create' => CreateBlog::route('/create'),
+            'edit' => EditBlog::route('/{record}/edit'),
         ];
     }
 }

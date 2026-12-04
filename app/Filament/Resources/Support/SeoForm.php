@@ -12,8 +12,10 @@ class SeoForm
     public static function make(): Section
     {
         return Section::make('SEO & Metadata Settings')
-            ->description('Configure dynamic search engine optimization tags, canonical URLs, and structured JSON-LD schemas.')
+            ->description('Opsional — atur judul, deskripsi, dan kata kunci khusus untuk mesin pencari Google. Jika dikosongkan, otomatis memakai judul & deskripsi konten.')
             ->relationship('seoMeta')
+            ->columns(2)
+            ->columnSpanFull()
             ->collapsible()
             ->collapsed()
             ->schema([
