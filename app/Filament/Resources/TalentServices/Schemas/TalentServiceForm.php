@@ -17,12 +17,16 @@ class TalentServiceForm
                 TextInput::make('title')
                     ->label('Nama Layanan / Judul')
                     ->required()
-                    ->maxLength(255),
+                    ->maxLength(255)
+                    ->live(onBlur: true)
+                    ->afterStateUpdated(fn ($set, ?string $state, string $operation) => $operation === 'create' ? $set('slug', \Illuminate\Support\Str::slug($state ?? '')) : null),
 
                 TextInput::make('slug')
                     ->label('URL Slug')
                     ->required()
-                    ->disabled() // Slug is set automatically (e.g. headhunting, outsourcing)
+                    ->disabled(fn (string $operation): bool => $operation === 'edit')
+                    ->dehydrated()
+                    ->unique(table: 'talent_services', ignoreRecord: true)
                     ->maxLength(255),
 
                 TextInput::make('sub_title')
@@ -74,7 +78,8 @@ class TalentServiceForm
                 ]),
 
                 \Filament\Schemas\Components\Section::make('English Translations - Arrays (Lokalisasi EN)')
-                    ->description('Tambahkan terjemahan untuk Alur Proses dan FAQ dalam bahasa Inggris.')
+                    ->description('Tambahkan terjemahan untuk Alur Proses dan FAQ dalam bahasa Inggris (opsional).')
+                    ->columnSpanFull()
                     ->collapsible()
                     ->collapsed()
                     ->schema([

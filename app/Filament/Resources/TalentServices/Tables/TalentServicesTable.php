@@ -30,7 +30,7 @@ class TalentServicesTable
                     ->sortable(),
             ])
             ->actions([
-                EditAction::make()->slideOver(),
+                EditAction::make(),
             ])
             ->bulkActions([
                 BulkActionGroup::make([

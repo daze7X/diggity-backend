@@ -2,6 +2,8 @@
 
 namespace App\Filament\Resources\TalentServices;
 
+use App\Filament\Resources\TalentServices\Pages\CreateTalentService;
+use App\Filament\Resources\TalentServices\Pages\EditTalentService;
 use App\Filament\Resources\TalentServices\Pages\ListTalentServices;
 use App\Filament\Resources\TalentServices\Schemas\TalentServiceForm;
 use App\Filament\Resources\TalentServices\Tables\TalentServicesTable;
@@ -43,6 +45,8 @@ class TalentServiceResource extends Resource
     {
         return [
             'index' => ListTalentServices::route('/'),
+            'create' => CreateTalentService::route('/create'),
+            'edit' => EditTalentService::route('/{record}/edit'),
         ];
     }
 }
