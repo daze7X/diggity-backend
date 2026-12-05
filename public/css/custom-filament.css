@@ -45,32 +45,66 @@ body,
     z-index: 0;
 }
 
-/* Light Mode Glassmorphic Cards (Widgets, Sections, Tables) */
-.fi-wi-stats-overview-card, 
-.fi-ta-ctn, 
-.fi-fo-layout,
-.fi-section,
+/* Light Mode Glassmorphic Cards (Widgets, Tables) */
+.fi-wi-stats-overview-card,
 .fi-wi-widget {
-    background: rgba(255, 255, 255, 0.7) !important; /* Translucent white */
+    background: rgba(255, 255, 255, 0.78) !important;
     backdrop-filter: blur(16px) !important;
     -webkit-backdrop-filter: blur(16px) !important;
-    border: 1px solid rgba(15, 23, 42, 0.08) !important; /* Subtle dark border */
+    border: 1px solid rgba(15, 23, 42, 0.08) !important;
     border-radius: 16px !important;
     box-shadow: 0 10px 30px -10px rgba(10, 25, 47, 0.04), 0 1px 3px rgba(10, 25, 47, 0.01) !important;
-    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), 
-                box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1), 
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1),
                 border-color 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
-    position: relative;
-    z-index: 1;
+}
+
+/* Form Sections & Tables (no backdrop-filter/z-index trap so dropdowns never clip) */
+.fi-ta-ctn,
+.fi-fo-layout,
+.fi-section {
+    background: rgba(255, 255, 255, 0.9) !important;
+    border: 1px solid rgba(15, 23, 42, 0.08) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 10px 30px -10px rgba(10, 25, 47, 0.04), 0 1px 3px rgba(10, 25, 47, 0.01) !important;
+    transition: box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+                border-color 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    overflow: visible !important;
+}
+
+.fi-section-content-ctn,
+.fi-section-content {
+    overflow: visible !important;
 }
 
 /* Hover effects for Light Mode cards */
-.fi-wi-stats-overview-card:hover,
-.fi-ta-ctn:hover,
-.fi-section:hover {
+.fi-wi-stats-overview-card:hover {
     transform: translateY(-2px);
     border-color: rgba(59, 130, 246, 0.25) !important;
     box-shadow: 0 20px 40px -12px rgba(59, 130, 246, 0.08), 0 0 15px rgba(59, 130, 246, 0.02) !important;
+}
+
+.fi-ta-ctn:hover,
+.fi-section:hover {
+    border-color: rgba(59, 130, 246, 0.25) !important;
+    box-shadow: 0 20px 40px -12px rgba(59, 130, 246, 0.08), 0 0 15px rgba(59, 130, 246, 0.02) !important;
+}
+
+/* Elevate any section/container holding an active or open dropdown above sibling cards */
+.fi-section:focus-within,
+.fi-section:has(.choices.is-open),
+.fi-section:has([aria-expanded="true"]),
+.fi-fo-tabs:focus-within,
+.fi-ta-ctn:focus-within {
+    position: relative;
+    z-index: 50 !important;
+}
+
+.fi-dropdown-panel,
+.choices__list--dropdown,
+.fi-select-input-panel,
+[x-float] {
+    z-index: 999 !important;
 }
 
 /* Light Mode Sidebar */
@@ -130,11 +164,16 @@ body,
 
 /* Dark Mode Glassmorphic Cards (Widgets, Sections, Tables) */
 .dark .fi-wi-stats-overview-card, 
-.dark .fi-ta-ctn, 
-.dark .fi-fo-layout,
-.dark .fi-section,
 .dark .fi-wi-widget {
-    background: rgba(15, 23, 42, 0.5) !important; /* Translucent Navy dark */
+    background: rgba(15, 23, 42, 0.6) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 20px 40px 0 rgba(0, 0, 0, 0.4) !important;
+}
+
+.dark .fi-ta-ctn,
+.dark .fi-fo-layout,
+.dark .fi-section {
+    background: rgba(15, 23, 42, 0.85) !important;
     border: 1px solid rgba(255, 255, 255, 0.08) !important;
     box-shadow: 0 20px 40px 0 rgba(0, 0, 0, 0.4) !important;
 }
