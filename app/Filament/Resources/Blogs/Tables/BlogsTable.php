@@ -9,6 +9,7 @@ use Filament\Actions\EditAction;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\IconColumn;
+use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 
 class BlogsTable
@@ -69,7 +70,22 @@ class BlogsTable
                     ->sortable(),
             ])
             ->filters([
-                //
+                SelectFilter::make('content_type')
+                    ->label('Tipe Konten')
+                    ->options([
+                        'blog' => 'Blog & Education',
+                        'news' => 'News & Announcement',
+                        'success_story' => 'Success Story',
+                        'community' => 'Community',
+                        'partnership' => 'Partnership',
+                    ]),
+                SelectFilter::make('status')
+                    ->label('Status')
+                    ->options([
+                        'published' => 'Published',
+                        'draft' => 'Draft',
+                        'archived' => 'Archived',
+                    ]),
             ])
             ->actions([
                 EditAction::make(),

@@ -10,6 +10,7 @@ class Category extends Model
         'parent_id',
         'name',
         'slug',
+        'type',
         'description',
     ];
 

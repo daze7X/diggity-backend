@@ -1525,6 +1525,28 @@ Route::get('/run-products-seeder', function () {
     }
 });
 
+// GET /api/run-news-seeder
+Route::get('/run-news-seeder', function () {
+    try {
+        \Illuminate\Support\Facades\Artisan::call('db:seed', [
+            '--class' => 'NewsSeeder',
+            '--force' => true,
+        ]);
+        $newsCount = \App\Models\Blog::where('content_type', 'news')->count();
+        return response()->json([
+            'status'     => 'success',
+            'message'    => 'NewsSeeder ran successfully! All news articles are now manageable from Filament CMS (Content Management -> Blogs).',
+            'news_count' => $newsCount,
+            'output'     => \Illuminate\Support\Facades\Artisan::output()
+        ]);
+    } catch (\Exception $e) {
+        return response()->json([
+            'status'  => 'error',
+            'message' => $e->getMessage()
+        ], 500);
+    }
+});
+
 Route::get('/clear-cache', function () {
     \Illuminate\Support\Facades\Artisan::call('optimize:clear');
     if (function_exists('opcache_reset')) {
