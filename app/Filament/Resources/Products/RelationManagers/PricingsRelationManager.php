@@ -24,11 +24,13 @@ class PricingsRelationManager extends RelationManager
 {
     protected static string $relationship = 'pricings';
 
+    protected static ?string $title = 'Paket Harga (Pricing Plans)';
+
     public function form(Schema $schema): Schema
     {
         return $schema
             ->schema([
-                Section::make('Pricing Details')->schema([
+                Section::make('Pricing Details')->columnSpanFull()->schema([
                     Grid::make(2)->schema([
                         TextInput::make('name')
                             ->required()
@@ -76,7 +78,7 @@ class PricingsRelationManager extends RelationManager
                     ]),
                 ]),
                 
-                Section::make('Display & Marketing')->schema([
+                Section::make('Display & Marketing')->columnSpanFull()->schema([
                     Grid::make(2)->schema([
                         TextInput::make('pricing_label')
                             ->label('Badge Label')
@@ -115,7 +117,7 @@ class PricingsRelationManager extends RelationManager
                         ->columnSpanFull(),
                 ]),
                 
-                Section::make('Flags')->schema([
+                Section::make('Flags')->columnSpanFull()->schema([
                     Grid::make(4)->schema([
                         Toggle::make('is_popular')->label('Most Popular'),
                         Toggle::make('is_free_trial')->label('Free Trial'),

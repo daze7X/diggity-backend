@@ -56,6 +56,21 @@ class Pricing extends Model
         $this->attributes['is_popular'] = filter_var($value, FILTER_VALIDATE_BOOLEAN) ? 'true' : 'false';
     }
 
+    public function setIsFreeTrialAttribute($value)
+    {
+        $this->attributes['is_free_trial'] = filter_var($value, FILTER_VALIDATE_BOOLEAN) ? 'true' : 'false';
+    }
+
+    public function setIsEnterpriseAttribute($value)
+    {
+        $this->attributes['is_enterprise'] = filter_var($value, FILTER_VALIDATE_BOOLEAN) ? 'true' : 'false';
+    }
+
+    public function setContactSalesAttribute($value)
+    {
+        $this->attributes['contact_sales'] = filter_var($value, FILTER_VALIDATE_BOOLEAN) ? 'true' : 'false';
+    }
+
     public function product(): BelongsTo
     {
         return $this->belongsTo(Product::class);
