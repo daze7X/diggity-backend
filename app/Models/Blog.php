@@ -23,6 +23,11 @@ class Blog extends Model
         'tags' => 'array',
     ];
 
+    public function setIsFeaturedAttribute($value)
+    {
+        $this->attributes['is_featured'] = filter_var($value, FILTER_VALIDATE_BOOLEAN) ? 'true' : 'false';
+    }
+
     public function category()
     {
         return $this->belongsTo(Category::class);

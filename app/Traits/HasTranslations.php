@@ -199,6 +199,13 @@ trait HasTranslations
     public function getFillable()
     {
         $fillable = parent::getFillable();
+
+        // Keep $fillable empty when a model relies on $guarded = [] so Laravel
+        // does not switch into strict whitelist mode and drop actual table columns.
+        if (empty($fillable)) {
+            return $fillable;
+        }
+
         foreach ($this->getTranslatableFields() as $field) {
             $fillable[] = 'en_' . $field;
         }
