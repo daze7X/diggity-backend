@@ -347,6 +347,47 @@ Route::get('/careers/{slug}', function ($slug) {
     return response()->json($career);
 });
 
+// POST /api/talent-profiles
+Route::post('/talent-profiles', function (Request $request) {
+    if (!verifyRecaptcha($request->input('recaptcha_token'), 'talent_pool_registration')) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Verifikasi reCAPTCHA spam bot gagal. Silakan coba kembali.'
+        ], 422);
+    }
+
+    $validated = $request->validate([
+        'name' => 'required|string|max:255',
+        'email' => 'required|email|max:255',
+        'phone' => 'nullable|string|max:50',
+        'type' => 'nullable|string|max:50',
+        'skills' => 'nullable|array',
+        'skills.*' => 'string|max:120',
+        'portfolio_links' => 'nullable|array',
+        'portfolio_links.*' => 'string|max:500',
+        'experience_years' => 'nullable|integer|min:0|max:60',
+        'description' => 'nullable|string|max:5000',
+    ]);
+
+    $talent = TalentProfile::create([
+        'name' => $validated['name'],
+        'email' => $validated['email'],
+        'phone' => $validated['phone'] ?? null,
+        'type' => $validated['type'] ?? 'talent_pool',
+        'skills' => $validated['skills'] ?? [],
+        'portfolio_links' => $validated['portfolio_links'] ?? [],
+        'experience_years' => $validated['experience_years'] ?? null,
+        'description' => $validated['description'] ?? null,
+        'status' => 'pending',
+    ]);
+
+    return response()->json([
+        'success' => true,
+        'message' => 'Talent profile submitted successfully',
+        'data' => $talent,
+    ], 201);
+});
+
 // POST /api/leads
 Route::post('/leads', function (Request $request) {
     if (!verifyRecaptcha($request->input('recaptcha_token'), 'contact')) {
